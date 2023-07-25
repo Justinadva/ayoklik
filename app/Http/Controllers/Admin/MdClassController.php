@@ -19,6 +19,9 @@ class MdClassController extends BaseController
         MdClassRepositories $table
     )
     {
+        // set value to private property
+        $this->set('table', $table);
+        
         $this->table = $table;
         $this->button = $this->action();
         $this->buttonBulk = [
