@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Helpers\Api\Response;
+use App\Http\Resources\Api\Login\DosenDetailResource;
 use App\Repositories\Table\MdDosen\MdDosenRepositories;
 use App\Traits\Api\Authentication;
 use App\Http\Controllers\Controller;
@@ -50,7 +51,7 @@ class LoginController extends Controller
         ]);
 
         $this->res->data([
-            'user' => $find,
+            'user' => new DosenDetailResource($find),
             'token' => $token,
         ]);
     }

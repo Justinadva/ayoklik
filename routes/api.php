@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Api\GenerateTokenController;
 use App\Http\Controllers\Api\Auth\LoginController;
+use App\Http\Controllers\Api\MasterDataController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -44,7 +45,10 @@ Route::middleware([
     Route::middleware([
         \App\Http\Middleware\Api\AuthenticationMiddleware::class,
     ])->group(function () {
-        // your route here
+        Route::prefix('master')
+            ->group(function () {
+                Route::get('dosen-course', [MasterDataController::class, 'getDosenCourse']);
+            });
 
     });
 });
