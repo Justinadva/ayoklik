@@ -62,7 +62,7 @@ class MdCourseController extends BaseController
      */
     public function getAdd()
     {
-        $page_title = "Add MdCourse";
+        $page_title = "Add Course";
         $form = $this->table->model;
         $link = adminMainRoute("add");
         return view('admin.page.mdcourse.form', compact(
@@ -79,6 +79,8 @@ class MdCourseController extends BaseController
     {
         $save = $this->table->model;
         // add params here
+        $save->code = $request->code;
+        $save->name = $request->name;
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -93,7 +95,7 @@ class MdCourseController extends BaseController
      */
     public function getEdit($id)
     {
-        $page_title = "Edit MdCourse";
+        $page_title = "Edit Course";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("edit/$id");
         return view('admin.page.mdcourse.form', compact(
@@ -110,6 +112,8 @@ class MdCourseController extends BaseController
     {
         $save = $this->table->model->find($id);
         // add params here
+        $save->code = $request->code;
+        $save->name = $request->name;
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -124,7 +128,7 @@ class MdCourseController extends BaseController
      */
     public function getDetail($id)
     {
-        $page_title = "Detail MdCourse";
+        $page_title = "Detail Course";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("");
         return view('admin.page.mdcourse.detail', compact(

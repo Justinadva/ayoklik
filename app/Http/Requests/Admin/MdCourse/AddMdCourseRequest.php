@@ -14,7 +14,8 @@ class AddMdCourseRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            "code" => "required|unique:md_course,code",
+            "name" => "required",
         ];
     }
 }

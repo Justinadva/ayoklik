@@ -9,6 +9,7 @@ use App\Http\Requests\Admin\MdDosen\EditMdDosenRequest;
 use App\Repositories\Table\MdDosen\MdDosenRepositories;
 use App\Traits\Admin\Authentication;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class MdDosenController extends BaseController
 {
@@ -42,7 +43,7 @@ class MdDosenController extends BaseController
         $limit = $request->query('limit', 10);
         $search = $request->query('q');
 
-        $page_title = "MdDosen";
+        $page_title = "Dosen";
         $result = $this->table->getPaginated($search, $limit);
         $button = $this->button;
         $buttonBulk = $this->buttonBulk;
@@ -62,7 +63,7 @@ class MdDosenController extends BaseController
      */
     public function getAdd()
     {
-        $page_title = "Add MdDosen";
+        $page_title = "Add Dosen";
         $form = $this->table->model;
         $link = adminMainRoute("add");
         return view('admin.page.mddosen.form', compact(
@@ -79,6 +80,11 @@ class MdDosenController extends BaseController
     {
         $save = $this->table->model;
         // add params here
+        $save->code = $request->code;
+        $save->name = $request->name;
+        $save->email = $request->email;
+        $save->phone = $request->phone;
+        $save->password = Hash::make($request->password);
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -93,7 +99,7 @@ class MdDosenController extends BaseController
      */
     public function getEdit($id)
     {
-        $page_title = "Edit MdDosen";
+        $page_title = "Edit Dosen";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("edit/$id");
         return view('admin.page.mddosen.form', compact(
@@ -110,6 +116,13 @@ class MdDosenController extends BaseController
     {
         $save = $this->table->model->find($id);
         // add params here
+        $save->code = $request->code;
+        $save->name = $request->name;
+        $save->email = $request->email;
+        $save->phone = $request->phone;
+        if ($request->password) {
+            $save->password = Hash::make($request->password);
+        }
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -124,7 +137,7 @@ class MdDosenController extends BaseController
      */
     public function getDetail($id)
     {
-        $page_title = "Detail MdDosen";
+        $page_title = "Detail Dosen";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("");
         return view('admin.page.mddosen.detail', compact(

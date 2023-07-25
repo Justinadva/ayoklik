@@ -14,7 +14,7 @@ class AddMdClassRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            "name" => "required",
         ];
     }
 }

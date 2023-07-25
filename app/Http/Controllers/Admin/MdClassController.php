@@ -42,7 +42,7 @@ class MdClassController extends BaseController
         $limit = $request->query('limit', 10);
         $search = $request->query('q');
 
-        $page_title = "MdClass";
+        $page_title = "Class";
         $result = $this->table->getPaginated($search, $limit);
         $button = $this->button;
         $buttonBulk = $this->buttonBulk;
@@ -62,7 +62,7 @@ class MdClassController extends BaseController
      */
     public function getAdd()
     {
-        $page_title = "Add MdClass";
+        $page_title = "Add Class";
         $form = $this->table->model;
         $link = adminMainRoute("add");
         return view('admin.page.mdclass.form', compact(
@@ -79,6 +79,7 @@ class MdClassController extends BaseController
     {
         $save = $this->table->model;
         // add params here
+        $save->name = $request->name;
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -93,7 +94,7 @@ class MdClassController extends BaseController
      */
     public function getEdit($id)
     {
-        $page_title = "Edit MdClass";
+        $page_title = "Edit Class";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("edit/$id");
         return view('admin.page.mdclass.form', compact(
@@ -110,6 +111,7 @@ class MdClassController extends BaseController
     {
         $save = $this->table->model->find($id);
         // add params here
+        $save->name = $request->name;
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -124,7 +126,7 @@ class MdClassController extends BaseController
      */
     public function getDetail($id)
     {
-        $page_title = "Detail MdClass";
+        $page_title = "Detail Class";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("");
         return view('admin.page.mdclass.detail', compact(
