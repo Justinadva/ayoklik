@@ -1,0 +1,137 @@
+<?php
+
+namespace App\Http\Controllers\Admin;
+
+use App\Http\Controllers\Admin\BaseController;
+use App\Http\Controllers\Controller;
+use App\Http\Requests\Admin\MdDosen\AddMdDosenRequest;
+use App\Http\Requests\Admin\MdDosen\EditMdDosenRequest;
+use App\Repositories\Table\MdDosen\MdDosenRepositories;
+use App\Traits\Admin\Authentication;
+use Illuminate\Http\Request;
+
+class MdDosenController extends BaseController
+{
+    use Authentication;
+
+    private $table, $button, $buttonBulk, $buttonAction;
+    public function __construct(
+        MdDosenRepositories $table
+    )
+    {
+        $this->table = $table;
+        $this->button = $this->action();
+        $this->buttonBulk = [
+            // ["type" => "type", "name" => "Name Text"],
+        ];
+        $this->buttonAction = [
+            // [
+            //     "type" => "primary",
+            //     "label" => "Test",
+            //     "icon" => "fa fa-pen",
+            //      "link" => adminRoute('/'),
+            // ],
+        ];
+    }
+
+    /**
+     * view mddosen form
+     */
+    public function getIndex(Request $request)
+    {
+        $limit = $request->query('limit', 10);
+        $search = $request->query('q');
+
+        $page_title = "MdDosen";
+        $result = $this->table->getPaginated($search, $limit);
+        $button = $this->button;
+        $buttonBulk = $this->buttonBulk;
+        $buttonAction = $this->buttonAction;
+        return view('admin.page.mddosen.index', compact(
+            'page_title',
+            'result',
+            'limit',
+            'button',
+            'buttonBulk',
+            'buttonAction'
+        ));
+    }
+
+    /**
+     * view mddosen form
+     */
+    public function getAdd()
+    {
+        $page_title = "Add MdDosen";
+        $form = $this->table->model;
+        $link = adminMainRoute("add");
+        return view('admin.page.mddosen.form', compact(
+            'page_title',
+            'form',
+            'link'
+        ));
+    }
+
+    /**
+     * add mddosen method
+     */
+    public function postAdd(AddMdDosenRequest $request)
+    {
+        $save = $this->table->model;
+        // add params here
+        $save->save();
+
+        return redirect(adminMainRoute(''))
+            ->with([
+                'message' => 'Successfully add data.',
+                'message_type' => 'success'
+            ]);
+    }
+
+    /**
+     * view mddosen form
+     */
+    public function getEdit($id)
+    {
+        $page_title = "Edit MdDosen";
+        $form = $this->table->model->find($id);
+        $link = adminMainRoute("edit/$id");
+        return view('admin.page.mddosen.form', compact(
+            'page_title',
+            'form',
+            'link'
+        ));
+    }
+
+    /**
+     * edit mddosen method
+     */
+    public function postEdit(EditMdDosenRequest $request, $id)
+    {
+        $save = $this->table->model->find($id);
+        // add params here
+        $save->save();
+
+        return redirect(adminMainRoute(''))
+            ->with([
+                'message' => 'Successfully updated data.',
+                'message_type' => 'success'
+            ]);
+    }
+
+    /**
+     * view mddosen form
+     */
+    public function getDetail($id)
+    {
+        $page_title = "Detail MdDosen";
+        $form = $this->table->model->find($id);
+        $link = adminMainRoute("");
+        return view('admin.page.mddosen.detail', compact(
+            'page_title',
+            'form',
+            'link'
+        ));
+    }
+
+}

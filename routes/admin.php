@@ -24,6 +24,10 @@ Route::middleware([
 ])->group(function () {
     Route::get('/', [DashboardController::class, 'getIndex']);
 
+    routeController('/course', 'Admin\MdCourseController');
+    routeController('/class', 'Admin\MdClassController');
+    routeController('/dosen', 'Admin\MdDosenController');
+
     routeController('/profile', 'Admin\ProfileController');
     routeController('/privileges', 'Admin\PrivilegesController');
     routeController('/notifications', 'Admin\CmsNotificationController');
