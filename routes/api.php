@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\GenerateTokenController;
 use App\Http\Controllers\Api\Auth\LoginController;
 use App\Http\Controllers\Api\MasterDataController;
+use App\Http\Controllers\Api\RecordController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -50,6 +51,8 @@ Route::middleware([
                 Route::get('dosen-course', [MasterDataController::class, 'getDosenCourse']);
                 Route::get('class', [MasterDataController::class, 'getClass']);
             });
+
+        Route::post('record', [RecordController::class, 'postIndex']);
 
     });
 });

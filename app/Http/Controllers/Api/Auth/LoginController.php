@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\Auth;
 
 use App\Helpers\Api\Response;
+use App\Helpers\Api\Validate;
 use App\Http\Resources\Api\Login\DosenDetailResource;
 use App\Repositories\Table\MdDosen\MdDosenRepositories;
 use App\Traits\Api\Authentication;
@@ -20,10 +21,12 @@ class LoginController extends Controller
         $mdDosenRepostories;
     public function __construct(
         Response $res,
+        Validate $valid,
         MdDosenRepositories $mdDosenRepostories
     )
     {
         $this->res = $res;
+        $this->valid = $valid;
         $this->mdDosenRepostories = $mdDosenRepostories;
     }
 
@@ -32,6 +35,11 @@ class LoginController extends Controller
      */
     public function postIndex(Request $request)
     {
+        $this->valid->valid([
+            "username" => "required|email",
+            "password" => "required",
+        ]);
+
         $find = $this->mdDosenRepostories->model->newQuery()
             ->where('email', request('username'))
             ->first();
