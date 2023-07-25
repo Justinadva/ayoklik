@@ -20,6 +20,7 @@ class MdCourseRepositories extends BaseRepositories implements BaseInterface, Md
         // TODO: Implement getAll() method.
         return $this->model->newQuery()
             ->select('*')
+            ->orderBy('name')
             ->get();
     }
 

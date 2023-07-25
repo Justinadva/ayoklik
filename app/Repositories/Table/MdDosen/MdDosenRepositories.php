@@ -20,6 +20,7 @@ class MdDosenRepositories extends BaseRepositories implements BaseInterface, MdD
         // TODO: Implement getAll() method.
         return $this->model->newQuery()
             ->select('*')
+            ->orderBy('name')
             ->get();
     }
 

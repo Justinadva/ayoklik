@@ -6,6 +6,9 @@ use App\Http\Controllers\Admin\BaseController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\DosenCourse\AddDosenCourseRequest;
 use App\Http\Requests\Admin\DosenCourse\EditDosenCourseRequest;
+use App\Repositories\Table\MdClass\MdClassRepositories;
+use App\Repositories\Table\MdCourse\MdCourseRepositories;
+use App\Repositories\Table\MdDosen\MdDosenRepositories;
 use App\Repositories\Table\MdDosenCourse\MdDosenCourseRepositories;
 use App\Traits\Admin\Authentication;
 use Illuminate\Http\Request;
@@ -14,9 +17,17 @@ class DosenCourseController extends BaseController
 {
     use Authentication;
 
-    private $table, $button, $buttonBulk, $buttonAction;
+    private
+        $table,
+        $button,
+        $buttonBulk,
+        $buttonAction,
+        $mdCourseRepositories,
+        $mdDosenRepositories;
     public function __construct(
-        MdDosenCourseRepositories $table
+        MdDosenCourseRepositories $table,
+        MdCourseRepositories $mdCourseRepositories,
+        MdDosenRepositories $mdDosenRepositories
     )
     {
         // set value to private property
@@ -35,6 +46,8 @@ class DosenCourseController extends BaseController
             //      "link" => adminRoute('/'),
             // ],
         ];
+        $this->mdCourseRepositories = $mdCourseRepositories;
+        $this->mdDosenRepositories = $mdDosenRepositories;
     }
 
     /**
@@ -68,10 +81,14 @@ class DosenCourseController extends BaseController
         $page_title = "Add Dosen Course";
         $form = $this->table->model;
         $link = adminMainRoute("add");
+        $course = $this->mdCourseRepositories->getAll();
+        $dosen = $this->mdDosenRepositories->getAll();
         return view('admin.page.dosencourse.form', compact(
             'page_title',
             'form',
-            'link'
+            'link',
+            'course',
+            'dosen'
         ));
     }
 
@@ -82,6 +99,8 @@ class DosenCourseController extends BaseController
     {
         $save = $this->table->model;
         // add params here
+        $save->md_dosen_id = $request->dosen;
+        $save->md_course_id = $request->course;
         $save->save();
 
         return redirect(adminMainRoute(''))
@@ -99,10 +118,14 @@ class DosenCourseController extends BaseController
         $page_title = "Edit Dosen Course";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("edit/$id");
+        $course = $this->mdCourseRepositories->getAll();
+        $dosen = $this->mdDosenRepositories->getAll();
         return view('admin.page.dosencourse.form', compact(
             'page_title',
             'form',
-            'link'
+            'link',
+            'course',
+            'dosen'
         ));
     }
 
@@ -113,6 +136,8 @@ class DosenCourseController extends BaseController
     {
         $save = $this->table->model->find($id);
         // add params here
+        $save->md_dosen_id = $request->dosen;
+        $save->md_course_id = $request->course;
         $save->save();
 
         return redirect(adminMainRoute(''))

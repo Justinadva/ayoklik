@@ -15,8 +15,29 @@
             <div class="row">
                 <div class="col-md-2">
                     <div class="form-group mb-10">
-                        <label class="form-check-label">Name</label>
-                        <p class="text-dark fw-bolder">{{ $form->name }}</p>
+                        <label class="form-check-label">Dosen</label>
+                        <p class="text-dark fw-bolder">{{ optional($form->dosen)->name }}</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group mb-10">
+                        <label class="form-check-label">Kode Dosen</label>
+                        <p class="text-dark fw-bolder">{{ optional($form->dosen)->code }}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="form-group mb-10">
+                        <label class="form-check-label">Mata Kuliah</label>
+                        <p class="text-dark fw-bolder">{{ optional($form->course)->name }}</p>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group mb-10">
+                        <label class="form-check-label">Mata Kuliah</label>
+                        <p class="text-dark fw-bolder">{{ optional($form->course)->code }}</p>
                     </div>
                 </div>
             </div>
