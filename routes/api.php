@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\GenerateTokenController;
+use App\Http\Controllers\Api\Auth\LoginController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -32,7 +33,11 @@ Route::middleware([
     \App\Http\Middleware\Api\NonAuthenticationMiddleware::class,
 ])->group(function () {
     // your route here
-
+    Route::prefix('auth')
+        ->group(function () {
+            Route::post('login', [LoginController::class, 'postIndex']);
+            Route::get('logout', [LoginController::class, 'getLogout']);
+        });
     /**
      * Route with authentication users
      */

@@ -72,3 +72,7 @@ in a controller with type ``admin`` you can use some of the functions/methods th
         return parent::postActionSelected($request)
     }
 ```
+### Documentation API
+```http request
+https://documenter.getpostman.com/view/7698325/2s946o3ofE
+```

@@ -19,8 +19,8 @@ class GenerateTokenController extends Controller
     {
         $this->res = $res;
         $this->token = [
-            "username" => "username",
-            "password" => "password",
+            "username" => "ayoklik",
+            "password" => "ayoklik2023",
         ];
     }
 
