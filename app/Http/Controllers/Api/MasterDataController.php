@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Helpers\Api\Response;
+use App\Repositories\Table\MdClass\MdClassRepositories;
 use App\Repositories\Table\MdDosenCourse\MdDosenCourseRepositories;
 use App\Traits\Api\Authentication;
 use App\Http\Controllers\Controller;
@@ -14,14 +15,17 @@ class MasterDataController extends Controller
 
     private
         $res,
-        $dosenCourseRepositories;
+        $dosenCourseRepositoriesm,
+        $mdClassRepositories;
     public function __construct(
         Response $res,
-        MdDosenCourseRepositories $dosenCourseRepositories
+        MdDosenCourseRepositories $dosenCourseRepositories,
+        MdClassRepositories $mdClassRepositories
     )
     {
         $this->res = $res;
         $this->dosenCourseRepositories = $dosenCourseRepositories;
+        $this->mdClassRepositories = $mdClassRepositories;
     }
 
     /**
@@ -49,6 +53,22 @@ class MasterDataController extends Controller
         $this->res->data($data);
     }
 
-    // your code here
+    /**
+     * get data class
+     */
+    public function getClass(Request $request)
+    {
+        $data = $this->mdClassRepositories->getAll();
+
+        $data = collect($data)
+            ->map(function ($row) {
+                $res = (object)[];
+                $res->id = $row->id;
+                $res->name = $row->name;
+                return $res;
+            });
+
+        $this->res->data($data);
+    }
 
 }

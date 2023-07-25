@@ -48,6 +48,7 @@ Route::middleware([
         Route::prefix('master')
             ->group(function () {
                 Route::get('dosen-course', [MasterDataController::class, 'getDosenCourse']);
+                Route::get('class', [MasterDataController::class, 'getClass']);
             });
 
     });
