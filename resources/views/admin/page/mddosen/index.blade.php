@@ -18,7 +18,7 @@
             <tbody>
             @if(count($result) <= 0)
                 <tr>
-                    <td colspan="3" class="text-center">Data not found.</td>
+                    <td colspan="6" class="text-center">Data not found.</td>
                 </tr>
             @endif
             @foreach($result as $rowRes)
