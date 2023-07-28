@@ -27,7 +27,17 @@ class RecordRepositories extends BaseRepositories implements BaseInterface, Reco
     {
         // TODO: Implement getPaginated() method.
         return $this->model->newQuery()
-            ->select('*')
+            ->select('record.*')
+            ->leftJoin('md_class', 'md_class.id', '=', 'record.md_class_id')
+            ->leftJoin('md_dosen', 'md_dosen.id', '=', 'record.md_dosen_id')
+            ->leftJoin('md_course', 'md_course.id', '=', 'record.md_course_id')
+            ->when($search, function ($q, $search) {
+                $q->where('md_class.name', 'LIKE', "%$search%")
+                    ->orWhere('md_dosen.code', 'LIKE', "%$search%")
+                    ->orWhere('md_dosen.name', 'LIKE', "%$search%")
+                    ->orWhere('md_course.code', 'LIKE', "%$search%")
+                    ->orWhere('md_course.name', 'LIKE', "%$search%");
+            })
             ->paginate($perPage);
     }
 

@@ -8,7 +8,9 @@
                 <th>
                     <input type="checkbox" id="checkall">
                 </th>
+                <th>Kode Dosen</th>
                 <th>Dosen</th>
+                <th>Kode Mata Kuliah</th>
                 <th>Mata Kuliah</th>
                 <th style="text-align:right">Action</th>
             </tr>
@@ -16,7 +18,7 @@
             <tbody>
             @if(count($result) <= 0)
                 <tr>
-                    <td colspan="4" class="text-center">Data not found.</td>
+                    <td colspan="6" class="text-center">Data not found.</td>
                 </tr>
             @endif
             @foreach($result as $rowRes)
@@ -25,7 +27,9 @@
                         <input type="checkbox" class="checkbox" name="checkbox[]" value="{{ $rowRes->id }}">
                     </td>
                     <td>{{ optional($rowRes->dosen)->code }}</td>
+                    <td>{{ optional($rowRes->dosen)->name }}</td>
                     <td>{{ optional($rowRes->course)->code }}</td>
+                    <td>{{ optional($rowRes->course)->name }}</td>
                     <td>
                         @include('admin.layout.table.action', [
                             "buttonAction" => $buttonAction,
