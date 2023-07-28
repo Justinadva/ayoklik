@@ -28,6 +28,7 @@ Route::middleware([
     routeController('/class', 'Admin\MdClassController');
     routeController('/dosen', 'Admin\MdDosenController');
     routeController('/dosen-course', 'Admin\DosenCourseController');
+    routeController('/record', 'Admin\RecordController');
 
     routeController('/profile', 'Admin\ProfileController');
     routeController('/privileges', 'Admin\PrivilegesController');
