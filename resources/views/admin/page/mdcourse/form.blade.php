@@ -25,7 +25,7 @@
                             type="text" name="code" placeholder="You can only enter the letter only"
                             autofocus
                             class="form-control form-control-solid"
-                            value="{{ old('code', (!empty($form->code)?$form->code:null)) }}"
+                            value="{{ old('code', (!empty($form->code)?$form->code:$code)) }}"
                         >
                         <div class="fv-plugins-message-container invalid-feedback">
                             @error("code")

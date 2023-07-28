@@ -68,10 +68,12 @@ class MdCourseController extends BaseController
         $page_title = "Add Course";
         $form = $this->table->model;
         $link = adminMainRoute("add");
+        $code = $this->table->generateCode();
         return view('admin.page.mdcourse.form', compact(
             'page_title',
             'form',
-            'link'
+            'link',
+            'code'
         ));
     }
 

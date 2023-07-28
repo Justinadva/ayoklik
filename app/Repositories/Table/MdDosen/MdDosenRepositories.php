@@ -59,4 +59,25 @@ class MdDosenRepositories extends BaseRepositories implements BaseInterface, MdD
         // TODO: Implement delete() method.
     }
 
+    public function generateCode()
+    {
+        $code = date('ymdh');
+        $find = $this->model->newQuery()
+            ->selectRaw(
+                "*,
+                CAST(REPLACE(code, 'DOSEN$code', '') AS UNSIGNED) AS ordering"
+            )
+            ->where('md_dosen.code', 'LIKE', '%'.$code.'%')
+            ->orderBy('ordering', 'DESC')
+            ->first();
+
+        if (!empty($find->id)) {
+            $number = substr($find->code, strlen("DOSEN$code"));
+            $code = "DOSEN$code".sprintf('%02d',$number + 1);
+        } else {
+            $code = "DOSEN$code".sprintf('%02d',1);
+        }
+        return $code;
+    }
+
 }

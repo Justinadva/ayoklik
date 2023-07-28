@@ -59,4 +59,25 @@ class MdCourseRepositories extends BaseRepositories implements BaseInterface, Md
         // TODO: Implement delete() method.
     }
 
+    public function generateCode()
+    {
+        $code = date('ymdh');
+        $find = $this->model->newQuery()
+            ->selectRaw(
+                "*,
+                CAST(REPLACE(code, 'MATKUL$code', '') AS UNSIGNED) AS ordering"
+            )
+            ->where('md_course.code', 'LIKE', '%'.$code.'%')
+            ->orderBy('ordering', 'DESC')
+            ->first();
+
+        if (!empty($find->id)) {
+            $number = substr($find->code, strlen("MATKUL$code"));
+            $code = "MATKUL$code".sprintf('%02d',$number + 1);
+        } else {
+            $code = "MATKUL$code".sprintf('%02d',1);
+        }
+        return $code;
+    }
+
 }
