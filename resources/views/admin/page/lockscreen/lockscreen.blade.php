@@ -4,7 +4,7 @@
     <title>LOCKSCREEN : {{Session::get('appname')}}</title>
     <meta charset="utf-8" />
     <meta name='robots' content='noindex,nofollow'/>
-    <link rel="shortcut icon" href="{{ asset('metro/assets/media/logos/favicon.ico') }}">
+    <link rel="shortcut icon" href="{{ asset('metro/assets/media/logos/favicon.jpg') }}">
     <!--fonts-->
     <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Poppins:300,400,500,600,700" />
     <!--fonts-->

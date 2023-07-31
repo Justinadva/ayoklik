@@ -9,4 +9,4 @@
 <link href="{{ asset('metro/assets/plugins/global/plugins.bundle.css') }}" rel="stylesheet" type="text/css" />
 <link href="{{ asset('metro/assets/css/style.bundle.css') }}" rel="stylesheet" type="text/css" />
 <!--end::Global Stylesheets Bundle-->
-<link rel="shortcut icon" href="{{ asset('metro/assets/media/logos/favicon.ico') }}">
+<link rel="shortcut icon" href="{{ asset('metro/assets/media/logos/favicon.jpg') }}">
