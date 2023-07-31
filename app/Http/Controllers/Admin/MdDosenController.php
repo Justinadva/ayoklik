@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BaseController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MdDosen\AddMdDosenRequest;
 use App\Http\Requests\Admin\MdDosen\EditMdDosenRequest;
+use App\Repositories\Table\MdCourse\MdCourseRepositories;
 use App\Repositories\Table\MdDosen\MdDosenRepositories;
 use App\Traits\Admin\Authentication;
 use Illuminate\Http\Request;
@@ -15,9 +16,15 @@ class MdDosenController extends BaseController
 {
     use Authentication;
 
-    private $table, $button, $buttonBulk, $buttonAction;
+    private
+        $table,
+        $button,
+        $buttonBulk,
+        $buttonAction,
+        $mdCourse;
     public function __construct(
-        MdDosenRepositories $table
+        MdDosenRepositories $table,
+        MdCourseRepositories $mdCourse
     )
     {
         // set value to private property
@@ -36,6 +43,7 @@ class MdDosenController extends BaseController
             //      "link" => adminRoute('/'),
             // ],
         ];
+        $this->mdCourse = $mdCourse;
     }
 
     /**
@@ -70,11 +78,13 @@ class MdDosenController extends BaseController
         $form = $this->table->model;
         $link = adminMainRoute("add");
         $code = $this->table->generateCode();
+        $matkul = $this->mdCourse->getAll();
         return view('admin.page.mddosen.form', compact(
             'page_title',
             'form',
             'link',
-            'code'
+            'code',
+            'matkul'
         ));
     }
 

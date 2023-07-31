@@ -113,6 +113,23 @@
                         </div>
                     </div>
 
+                    <div class="form-group mb-10">
+                        <label
+                            class="form-label col-sm-2"
+                        >Mata Kuliah</label>
+                        <div class="d-flex justify-content-center align-items-center mb-8">
+                            <select name="mata_kuliah" id="mata_kuliah" data-control="select2" class="form-select form-select-solid">
+                                <option value="">Pilih Mata Kuliah**</option>
+                                @foreach($matkul as $rowMatkul)
+                                    <option value="{{ $rowMatkul->id }}">{{ $rowMatkul->code }} - {{ $rowMatkul->name }}</option>
+                                @endforeach
+                            </select>
+                            <a href="javascript:void(0)" class="add_matkul_button btn btn-danger">
+                                <i class="fa fa-plus"></i>
+                            </a>
+                        </div>
+                    </div>
+
                 </div>
             </div>
 
