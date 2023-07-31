@@ -16,14 +16,15 @@ class EditMdDosenRequest extends FormRequest
     public function rules()
     {
         return [
-            "code" => "required|unique:md_dosen,code",
+            "code" => [
+                "required",
+                Rule::unique('md_dosen', 'code')->ignore($this->route()->parameter('one'))
+            ],
             "name" => "required",
             "email" => [
-                "email" => [
-                    "required",
-                    "email",
-                    Rule::unique('cms_users', 'email')->ignore($this->route()->parameter('one'))
-                ],
+                "required",
+                "email",
+                Rule::unique('md_dosen', 'email')->ignore($this->route()->parameter('one'))
             ],
             "phone" => "required",
             "password" => [

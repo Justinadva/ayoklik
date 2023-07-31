@@ -42,6 +42,21 @@
                 </div>
             </div>
 
+            <div class="row">
+               <div class="col-md-4">
+                   <div class="form-group mb-10">
+                       <label class="form-check-label">Mata Kuliah</label>
+                       <p class="text-dark fw-bolder">
+                           <ol>
+                               @foreach(collect($form->courseTable) as $rowCourse)
+                                   <li class="text-dark fw-bolder">{{ $rowCourse->code }} - {{ $rowCourse->name }}</li>
+                               @endforeach
+                           </ol>
+                       </p>
+                   </div>
+               </div>
+            </div>
+
         </div>
     </div>
 

@@ -121,7 +121,11 @@
                             <select name="mata_kuliah" id="mata_kuliah" data-control="select2" class="form-select form-select-solid">
                                 <option value="">Pilih Mata Kuliah**</option>
                                 @foreach($matkul as $rowMatkul)
-                                    <option value="{{ $rowMatkul->id }}">{{ $rowMatkul->code }} - {{ $rowMatkul->name }}</option>
+                                    <option
+                                        value="{{ $rowMatkul->id }}"
+                                        data-code="{{ $rowMatkul->code }}"
+                                        data-name="{{ $rowMatkul->name }}"
+                                    >{{ $rowMatkul->code }} - {{ $rowMatkul->name }}</option>
                                 @endforeach
                             </select>
                             <a href="javascript:void(0)" class="add_matkul_button btn btn-danger">
@@ -129,17 +133,25 @@
                             </a>
                         </div>
 
-                        <div class="row">
+                        <div class="row" id="contentMataKuliah">
+                            @foreach(collect($form->courseTable) as $rowCourse)
                             <div class="d-flex align-items-center bg-white border-3 border-dashed rounded p-5 mb-7">
                                 <div class="flex-grow-1 me-2">
-                                    <a href="#" class="fw-bolder text-black fs-6">asdas</a>
+                                    <a href="#" class="fw-bolder text-black fs-6">
+                                        {{ $rowCourse->code }} {{ $rowCourse->name }}
+                                    </a>
                                 </div>
-                                <a href="javascript:void(0)" data-value="asdas" class="remove_destination_button btn btn-icon btn-icon-danger">
+                                <a
+                                    href="javascript:void(0)"
+                                    data-value="{{ $rowCourse->name }}"
+                                    data-code="{{ $rowCourse->code }}"
+                                    class="remove_matkul_button btn btn-icon btn-icon-danger">
                                     <i class="fa fa-trash"></i>
                                 </a>
 
-                                <input type="hidden" name="destination[]" value="asdas">
+                                <input type="hidden" name="matkul_id[]" value="{{ $rowCourse->id }}">
                             </div>
+                            @endforeach
                         </div>
                     </div>
 
@@ -158,4 +170,72 @@
 
 @endsection
 @push('bottom')
+    <script>
+        let matkul = [
+            @foreach(collect($form->courseTable) as $rowCourse)
+                "{{ $rowCourse->id }}",
+            @endforeach
+        ];
+        $("#contentMataKuliah").on("click", ".remove_matkul_button", function (e) {
+            e.preventDefault();
+            const value = $(this).data('value')
+            const i = matkul.findIndex(x => value === x)
+            matkul.splice(i, 1)
+
+            $(this).parent( 'div').remove()
+        });
+
+        $(document).on("click", ".add_matkul_button", function (e) { //user click on remove text
+            e.preventDefault();
+            const id = $("select[name='mata_kuliah']").val()
+            const code = $("select[name='mata_kuliah']").find(":selected").data("code")
+            const name = $("select[name='mata_kuliah']").find(":selected").data("name")
+
+            if (id != null && id != undefined && id != '') {
+                if (matkul.includes(id)) {
+                    Swal.fire({
+                        text: "Mata Kuliah already selected !",
+                        icon: "info",
+                        buttonsStyling: false,
+                        confirmButtonText: "Ok",
+                        customClass: {
+                            confirmButton: "btn btn-primary"
+                        }
+                    })
+
+                    return
+                }
+                matkul.push(id)
+
+                let html = ""
+                html += `
+                        <div class="d-flex align-items-center bg-white border-3 border-dashed rounded p-5 mb-7">
+                            <div class="flex-grow-1 me-2">
+                                <a href="#" class="fw-bolder text-black fs-6">${code} ${name}</a>
+                            </div>
+                            <a
+                                href="javascript:void(0)"
+                                data-value="${name}"
+                                data-code="${code}"
+                                class="remove_matkul_button btn btn-icon btn-icon-danger"
+                            >
+                                <i class='fa fa-trash'></i>
+                            </a>
+
+                            <input type="hidden" name="matkul_id[]" value="${id}">
+                        </div>`
+                $("#contentMataKuliah").append(html)
+            } else {
+                Swal.fire({
+                    text: "Submit Mata Kuliah first !",
+                    icon: "info",
+                    buttonsStyling: false,
+                    confirmButtonText: "Ok",
+                    customClass: {
+                        confirmButton: "btn btn-primary"
+                    }
+                })
+            }
+        })
+    </script>
 @endpush

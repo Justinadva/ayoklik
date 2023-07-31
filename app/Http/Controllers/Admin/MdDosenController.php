@@ -6,8 +6,10 @@ use App\Http\Controllers\Admin\BaseController;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MdDosen\AddMdDosenRequest;
 use App\Http\Requests\Admin\MdDosen\EditMdDosenRequest;
+use App\Models\Table\MdDosenCourseTable;
 use App\Repositories\Table\MdCourse\MdCourseRepositories;
 use App\Repositories\Table\MdDosen\MdDosenRepositories;
+use App\Repositories\Table\MdDosenCourse\MdDosenCourseRepositories;
 use App\Traits\Admin\Authentication;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -117,10 +119,12 @@ class MdDosenController extends BaseController
         $page_title = "Edit Dosen";
         $form = $this->table->model->find($id);
         $link = adminMainRoute("edit/$id");
+        $matkul = $this->mdCourse->getAll();
         return view('admin.page.mddosen.form', compact(
             'page_title',
             'form',
-            'link'
+            'link',
+            'matkul'
         ));
     }
 
@@ -139,6 +143,17 @@ class MdDosenController extends BaseController
             $save->password = Hash::make($request->password);
         }
         $save->save();
+
+        // delete all course
+        $save->course()->delete();
+        // save course
+        $dataCourse = collect($request->matkul_id)
+            ->map(function ($row) {
+                return new MdDosenCourseTable([
+                    'md_course_id' => $row,
+                ]);
+            });
+        $save->course()->saveMany($dataCourse);
 
         return redirect(adminMainRoute(''))
             ->with([

@@ -8,5 +8,5 @@ class MdDosenCourse extends BaseModel
 {
     protected $table = "md_dosen_course";
 
-    // you can add your property model here
+    protected $guarded = [];
 }
