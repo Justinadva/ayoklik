@@ -128,6 +128,19 @@
                                 <i class="fa fa-plus"></i>
                             </a>
                         </div>
+
+                        <div class="row">
+                            <div class="d-flex align-items-center bg-white border-3 border-dashed rounded p-5 mb-7">
+                                <div class="flex-grow-1 me-2">
+                                    <a href="#" class="fw-bolder text-black fs-6">asdas</a>
+                                </div>
+                                <a href="javascript:void(0)" data-value="asdas" class="remove_destination_button btn btn-icon btn-icon-danger">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+
+                                <input type="hidden" name="destination[]" value="asdas">
+                            </div>
+                        </div>
                     </div>
 
                 </div>
