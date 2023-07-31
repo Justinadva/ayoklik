@@ -15,7 +15,7 @@
 {{--        style="background: #1a1a27" --}}
     >
         <a href="{{ adminRoute("") }}">
-            <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.svg') }}" class="h-25px logo" />
+            <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.jpg') }}" class="h-40px logo" />
         </a>
 
         <div id="kt_aside_toggle" class="btn btn-icon w-auto px-0 btn-active-color-primary aside-toggle" data-kt-toggle="true" data-kt-toggle-state="active" data-kt-toggle-target="body" data-kt-toggle-name="aside-minimize">

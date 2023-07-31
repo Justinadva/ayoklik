@@ -21,7 +21,7 @@
     <div class="d-flex flex-column flex-column-fluid bgi-position-y-bottom position-x-center bgi-no-repeat bgi-size-contain bgi-attachment-fixed" style="background-image: url({{ asset('metro/assets/media/illustrations/sketchy-1/14.png') }})">
         <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
             <a href="{{url('/')}}" class="mb-12">
-                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.svg') }}" class="h-40px" />
+                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.jpg') }}" class="h-120px" />
             </a>
             <div class="w-lg-500px bg-body rounded shadow-sm p-10 p-lg-15 mx-auto">
                 @if ( Session::get('message') != '' )

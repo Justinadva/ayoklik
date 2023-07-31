@@ -27,7 +27,7 @@
         <div class="d-flex flex-center flex-column flex-column-fluid p-10 pb-lg-20">
             <!--logo-->
             <a href="{{url('/')}}" class="mb-12">
-                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.svg') }}" class="h-40px" />
+                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.jpg') }}" class="h-120px" />
             </a>
             <!--logo-->
             <!--wrapper-->

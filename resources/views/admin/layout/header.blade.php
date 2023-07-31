@@ -13,7 +13,7 @@
 
         <div class="d-flex align-items-center flex-grow-1 flex-lg-grow-0">
             <a href="{{ adminRoute("") }}" class="d-lg-none">
-                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.svg') }}" class="h-30px" />
+                <img alt="Logo" src="{{ asset('metro/assets/media/logos/logo-1.jpg') }}" class="h-40px" />
             </a>
         </div>
 
