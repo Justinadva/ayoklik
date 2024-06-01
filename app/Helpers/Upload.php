@@ -69,7 +69,7 @@ class Upload
                     }
 
                     $destinationPath = storage_path("app/$path/compressed/");
-                    $img = Image::make(storage_path("app/$path/" . $nameFile));
+                    $img = Image::make(storage_path("app/$file"));
                     $img->resize(300, null, function ($constraint) {
                         $constraint->aspectRatio();
                     })->save($destinationPath . $nameFile);

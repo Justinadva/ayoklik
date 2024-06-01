@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Api;
 
 use App\Helpers\Api\Response;
 use App\Helpers\Api\Validate;
+use App\Helpers\Upload;
 use App\Repositories\Table\CmsNotification\CmsNotificationRepositories;
 use App\Repositories\Table\CmsUsers\CmsUsersRepositories;
 use App\Repositories\Table\Record\RecordRepositories;
@@ -48,11 +49,13 @@ class RecordController extends Controller
             "file" => "required",
         ]);
 
+        $file = Upload::store('file', 'Record', 'upload');
+
         $save = $this->recordRepositories->model;
         $save->md_class_id = $request->md_class_id;
         $save->md_dosen_id = $request->md_dosen_id;
         $save->md_course_id = $request->md_course_id;
-        $save->file = $request->file;
+        $save->file = $file;
         $save->save();
 
         // list users
