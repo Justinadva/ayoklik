@@ -51,6 +51,21 @@
                 </div>
             </div>
 
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="form-group mb-10">
+                        <label class="form-check-label">File</label>
+                        <div>
+                            @if ($form->file)
+                                <a href="{{ asset($form->file) }}" target="_blank" class="text-primary">See Video</a>                                
+                            @else
+                                No Video Found                            
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
