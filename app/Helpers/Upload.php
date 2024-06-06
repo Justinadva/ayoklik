@@ -78,7 +78,7 @@ class Upload
                 if (in_array($fileExt, ['mp4', 'mkv', 'avi', 'mpeg', 'wmp', '3gp', 'webm', 'mpg', 'gifv', 'wmv', 'flv', 'dat', 'mov'])) {
                     $frame = 1;
                     $placeholderName = str_replace('.'.$fileExt, '.png', $file);
-                    $placeholderName = str_replace('uploads/Record', 'uploads/Record/compressed', $placeholderName);
+                    $placeholderName = str_replace("uploads/$path", "uploads/$path/compressed", $placeholderName);
                     $thumbnail = storage_path("app/$placeholderName");
 
                     $ffmpeg = \FFMpeg\FFMpeg::create([
