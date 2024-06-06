@@ -63,16 +63,31 @@ class Upload
             $path = "uploads/$path";
             $file = request()->file($name)->store($path, $disk);
             if($file) {
-                if (in_array($fileExt, ['png', 'jpg', 'jpeg'])) {
-                    if (!file_exists(storage_path("app/$path/compressed"))) { // Verify if the directory exists
-                        mkdir(storage_path("app/$path/compressed")); // create it if do not exists
-                    }
+                if (!file_exists(storage_path("app/$path/compressed"))) { // Verify if the directory exists
+                    mkdir(storage_path("app/$path/compressed")); // create it if do not exists
+                }
 
+                if (in_array($fileExt, ['png', 'jpg', 'jpeg'])) {
                     $destinationPath = storage_path("app/$path/compressed/");
                     $img = Image::make(storage_path("app/$file"));
                     $img->resize(300, null, function ($constraint) {
                         $constraint->aspectRatio();
                     })->save($destinationPath . $nameFile);
+                }
+
+                if (in_array($fileExt, ['mp4', 'mkv', 'avi', 'mpeg', 'wmp', '3gp', 'webm', 'mpg', 'gifv', 'wmv', 'flv', 'dat', 'mov'])) {
+                    $frame = 1;
+                    $placeholderName = str_replace('.'.$fileExt, '.png', $file);
+                    $placeholderName = str_replace('uploads/Record', 'uploads/Record/compressed', $placeholderName);
+                    $thumbnail = storage_path("app/$placeholderName");
+
+                    $ffmpeg = \FFMpeg\FFMpeg::create([
+                        'ffmpeg.binaries' => (env('FFMPEG_PROD') === true ? env('FFMPEG_PATH_PROD') : env('FFMPEG_PATH_LOCAL')),
+                        'ffprobe.binaries' => (env('FFMPEG_PROD') === true ? env('FFPROBE_PATH_PROD') : env('FFPROBE_PATH_LOCAL'))
+                    ]);
+                    $video = $ffmpeg->open($file);
+                    $video->filters()->resize(new \FFMpeg\Coordinate\Dimension(300, 169), \FFMpeg\Filters\Video\ResizeFilter::RESIZEMODE_INSET, true);
+                    $video->frame(\FFMpeg\Coordinate\TimeCode::fromSeconds($frame))->save($thumbnail);
                 }
 
                 return $file;
