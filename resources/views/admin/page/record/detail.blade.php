@@ -55,9 +55,22 @@
                 <div class="col-md-2">
                     <div class="form-group mb-10">
                         <label class="form-check-label">File</label>
-                        <div>
+                        <div class="">
                             @if ($form->file)
-                                <a href="{{ asset($form->file) }}" target="_blank" class="text-primary">See Video</a>                                
+                            <!-- Video.js Player -->
+                                {{-- <video id="my-video" class="video-js" controls preload="auto" width="640" height="264" data-setup="{}">
+                                    <source src="{{ asset($form->file) }}" type="video/mp4" />
+                                    <p class="vjs-no-js">
+                                        To view this video please enable JavaScript, and consider upgrading to a
+                                        web browser that
+                                        <a href="https://videojs.com/html5-video-support/" target="_blank">supports HTML5 video</a>
+                                    </p>
+                                </video> --}}
+                                <video width="600" controls>
+                                    <source src="{{ asset($form->file) }}" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                                {{-- <a href="{{ asset($form->file) }}" target="_blank" class="text-primary">See Video</a>                                 --}}
                             @else
                                 No Video Found                            
                             @endif
@@ -70,6 +83,12 @@
     </div>
 
 @endsection
+@push('head')
+    <!-- Add Video.js CSS -->
+    {{-- <link href="https://vjs.zencdn.net/7.14.3/video-js.css" rel="stylesheet" /> --}}
+@endpush
 @push('bottom')
+    <!-- Add Video.js JavaScript -->
+    {{-- <script src="https://vjs.zencdn.net/7.14.3/video.js"></script> --}}
 @endpush
 
